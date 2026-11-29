@@ -4,7 +4,7 @@
  */
 
 export const hero = {
-  eyebrow: 'Windows 10 & 11 · x64',
+  eyebrow: 'Windows 10 & 11',
   titleLead: 'undo a clean',
   titleEmphasis: 'windows install',
   lede: 'CTRL+Z remembers the apps and browser profiles on this PC, then puts them back after you reinstall Windows.',
