@@ -43,8 +43,8 @@ const jsonLd = {
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
   <!-- Hero ------------------------------------------------------------------>
   <section>
-    <div class="wrap pt-14 pb-16 lg:pt-24 lg:pb-24">
-      <div class="max-w-3xl">
+    <div class="wrap grid gap-12 pt-14 pb-16 lg:grid-cols-12 lg:items-center lg:gap-10 lg:pt-24 lg:pb-24">
+      <div class="max-w-3xl lg:col-span-5">
         <p class="eyebrow">
           {hero.eyebrow}
           {version ? ` · v${version.version}` : ''}
@@ -101,7 +101,7 @@ const jsonLd = {
         </ul>
       </div>
 
-      <div class="mt-14 lg:mt-20">
+      <div class="lg:col-span-7 lg:pl-4">
         <Screenshot
           name={screenshotSlots[0].name}
           label={screenshotSlots[0].label}
@@ -110,7 +110,7 @@ const jsonLd = {
           height={screenshotSlots[0].height}
           theme={screenshotSlots[0].theme}
           priority
-          sizes="(min-width: 1280px) 1100px, 100vw"
+          sizes="(min-width: 1280px) 700px, (min-width: 1024px) 58vw, 100vw"
         />
       </div>
     </div>
