@@ -1,20 +1,22 @@
 name: Deploy
 
-# Builds the site and uploads it to Cloudflare Pages (ctrlz.download).
+# Builds the site and deploys it to the ctrlz-website Cloudflare Worker (ctrlz.download), which
+# serves dist/ as static files (see wrangler.jsonc).
 #
-# The Pages project is not connected to this repository, so nothing deploys unless this workflow
-# runs. It runs on every push to main, on demand, and every 15 minutes. A scheduled run deploys
-# only when something changed: this site, the app's main branch (new merged changes for the
-# changelog), the app's latest release (download links) or its roadmap.
+# Runs on every push to main, on demand, and every 15 minutes. A scheduled run deploys only when
+# something changed: this site, the app's main branch (new merged changes for the changelog), the
+# app's latest release (download links) or its roadmap.
 #
-# Needs two repository secrets: CLOUDFLARE_API_TOKEN (Pages: Edit permission) and
-# CLOUDFLARE_ACCOUNT_ID. Optional repository variable CLOUDFLARE_PAGES_PROJECT (default
-# "ctrlz-website"). Without the secrets the site still builds and the run says why it did not
-# deploy.
+# On a pull request it uploads a preview version instead, which never goes live; the preview URL
+# is printed in the run log and the job summary.
+#
+# Needs two repository secrets: CLOUDFLARE_API_TOKEN (Account > Workers Scripts > Edit) and
+# CLOUDFLARE_ACCOUNT_ID. Without them the site still builds and the run says why it did not deploy.
 
 on:
   push:
     branches: [main]
+  pull_request:
   schedule:
     - cron: '*/15 * * * *'
   workflow_dispatch:
@@ -23,8 +25,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: deploy
-  cancel-in-progress: false
+  group: deploy-${{ github.event_name == 'pull_request' && github.ref || 'live' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   deploy:
@@ -83,15 +85,24 @@ jobs:
           FINGERPRINT: ${{ steps.state.outputs.fingerprint }}
         run: printf '%s' "$FINGERPRINT" > dist/build.txt
 
-      - name: Deploy to Cloudflare Pages
+      - name: Deploy to the Cloudflare Worker
         if: steps.state.outputs.skip != 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT || 'ctrlz-website' }}
+          EVENT: ${{ github.event_name }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
-          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+          set -euo pipefail
+          if [ -z "${CLOUDFLARE_API_TOKEN:-}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
             echo "::warning::Not deployed: set the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets (see docs/DEPLOYMENT.md)."
             exit 0
           fi
-          npx --yes wrangler@4.20.0 pages deploy dist --project-name "$PROJECT" --branch main --commit-dirty=true
+          if [ "$EVENT" = "pull_request" ]; then
+            # Uploads a version without deploying it: the live site is untouched.
+            npx --yes wrangler@4.162.0 versions upload --preview-alias "pr-${PR_NUMBER}" 2>&1 | tee upload.log
+            url=$(grep -oE 'https://[^ ]+\.workers\.dev' upload.log | tail -1 || true)
+            echo "### Preview: ${url:-no preview URL (enable Preview URLs on the Worker)}" >> "$GITHUB_STEP_SUMMARY"
+          else
+            npx --yes wrangler@4.162.0 deploy
+          fi
