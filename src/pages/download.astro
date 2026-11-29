@@ -332,7 +332,8 @@ const verifyCommand = `Get-FileHash .\\${installerName} -Algorithm SHA256`;
           // ARM64 builds (from 1.6) sort before the x64 ones; the main buttons are x64.
           const findAsset = (pattern: RegExp) =>
             assets.find(
-              (asset) => pattern.test(String(asset.name)) && !/arm64|aarch64/i.test(String(asset.name)),
+              (asset) =>
+                pattern.test(String(asset.name)) && !/arm64|aarch64/i.test(String(asset.name)),
             );
 
           const installer = findAsset(/setup|installer/i);
