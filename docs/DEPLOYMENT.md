@@ -1,49 +1,42 @@
 # Deploying ctrlz.download
 
-The site is a fully static Astro build. Cloudflare Pages serves `dist/` and rebuilds on every
-push. Nothing here needs a server, a database or a runtime environment.
+The site is a fully static Astro build served by the **`ctrlz-website` Cloudflare Worker**, which
+only serves the files in `dist/` (configured in `wrangler.jsonc`). Nothing here needs a server, a
+database or a runtime environment.
 
-## How deploys work now
+## How deploys work
 
-The Pages project is deployed by the **Deploy** GitHub Actions workflow
-(`.github/workflows/deploy.yml`), not by Cloudflare's Git integration. It runs on every push to
-`main`, on demand (_Actions → Deploy → Run workflow_), and every 15 minutes. A scheduled run
-deploys only when something changed: this site, the app's `main` branch (new merged changes
-appear on the changelog under "Next"), the app's latest release (download links and release
-notes) or its `ROADMAP.md`. The deployed site carries `/build.txt` with that fingerprint.
+The **Deploy** GitHub Actions workflow (`.github/workflows/deploy.yml`) builds the site and runs
+`wrangler deploy`. It runs on every push to `main`, on demand (_Actions → Deploy → Run
+workflow_), and every 15 minutes. A scheduled run deploys only when something changed: this site,
+the app's `main` branch (new merged changes appear on the changelog under "Next"), the app's
+latest release (download links and release notes) or its `ROADMAP.md`. The deployed site carries
+`/build.txt` with that fingerprint.
+
+On a pull request the same workflow runs `wrangler versions upload` instead: it uploads a preview
+version that never goes live and prints its `*.workers.dev` URL in the run summary (needs
+_Preview URLs_ enabled on the Worker).
 
 One-time setup, done by the account owner (these are credentials, so they never go in chat):
 
-1. Cloudflare dashboard → **My Profile → API Tokens → Create Token** → template **Edit
-   Cloudflare Workers**, or a custom token with **Account → Cloudflare Pages → Edit**. Limit it
-   to your account.
+1. Cloudflare dashboard → **My Profile → API Tokens → Create Token** → custom token with
+   **Account → Workers Scripts → Edit**, limited to your account.
 2. Copy your **Account ID** (Workers & Pages overview, right-hand side).
-3. In a terminal: `gh secret set CLOUDFLARE_API_TOKEN --repo IAM-GROOT1/ctrlz-website` and
-   `gh secret set CLOUDFLARE_ACCOUNT_ID --repo IAM-GROOT1/ctrlz-website` (each prompts for the
-   value).
-4. If the Pages project is not called `ctrlz-website`:
-   `gh variable set CLOUDFLARE_PAGES_PROJECT --repo IAM-GROOT1/ctrlz-website --body <name>`.
+3. GitHub → **Settings → Secrets and variables → Actions → Repository secrets**:
+   `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Not environment secrets: the workflow does
+   not use an environment.
+4. On the Worker, disconnect Cloudflare's own Git builds (**Settings → Build**) so the workflow is
+   the only deployer.
 5. Run the workflow once (_Actions → Deploy → Run workflow_).
 
 Without the secrets the workflow still builds and ends with a warning saying it did not deploy.
-
-## What Cloudflare Pages needs
-
-| Setting          | Value                          |
-| ---------------- | ------------------------------ |
-| Framework preset | Astro                          |
-| Build command    | `pnpm build`                   |
-| Output directory | `dist`                         |
-| Root directory   | `/` (default)                  |
-| Node version     | read from `.nvmrc` (`24.21.0`) |
 
 `pnpm build` runs `scripts/fetch-releases.mjs` first, which refreshes the cached release data
 from the GitHub API. If the API is unreachable or rate limited, the committed
 `src/data/releases.json` is used and the build continues.
 
-There is deliberately **no `wrangler.toml`**. Pages Git integration does not need one. If you
-would rather deploy from the command line, `wrangler pages deploy dist --project-name ctrlz-website`
-works with the same build output.
+> The sections below were written for an earlier Cloudflare Pages setup. Custom domains, headers
+> and rollbacks work the same way on the Worker, under **Workers & Pages → ctrlz-website**.
 
 ## 1. Connect the repository
 
