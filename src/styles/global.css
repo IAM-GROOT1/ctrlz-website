@@ -231,6 +231,13 @@
     text-wrap: balance;
   }
 
+  /* Beside the hero screenshot the title has five of twelve columns, not the full width. */
+  @media (min-width: 1024px) {
+    .hero-title {
+      font-size: clamp(3rem, 0.6rem + 3.8vw, 4.5rem);
+    }
+  }
+
   .title {
     font-family: var(--font-serif);
     font-weight: 400;
