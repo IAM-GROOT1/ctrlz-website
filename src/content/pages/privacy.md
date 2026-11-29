@@ -37,12 +37,14 @@ Settings and delete anything you like.
 
 ## What this website does
 
-- No cookies, no analytics, no tracking pixels, no third-party scripts.
+- No cookies, no tracking pixels and no advertising or cross-site tracking.
+- Visits are counted with Cloudflare Web Analytics, which is cookieless: it records page views,
+  referrers, browser and country, does not fingerprint you, and does not follow you to other sites.
 - Fonts are served from this domain, not a font CDN.
 - The download page asks `api.github.com` for the latest release so it can show a newer version.
   That request comes from your browser, is the same anonymous request anyone can make, and is
   skipped if it fails.
-- This site is hosted on Cloudflare Pages, which keeps standard request logs for security and
+- This site is hosted on Cloudflare Workers, which keeps standard request logs for security and
   operations, as any web host does.
 
 ## If a Pro tier ever exists
