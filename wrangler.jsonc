@@ -1,0 +1,14 @@
+// ctrlz.download is served by a Cloudflare Worker that only serves static files.
+// .github/workflows/deploy.yml builds the site into dist/ and runs `wrangler deploy`.
+// Custom domains (ctrlz.download, www) are attached in the Cloudflare dashboard and are
+// deliberately not listed here, so a deploy never changes them.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ctrlz-website",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+  },
+}
