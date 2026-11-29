@@ -120,6 +120,15 @@ describe('classifyAsset', () => {
     expect(classifyAsset('BUILD-INFO.txt')).toBe('other');
   });
 
+  it('keeps ARM64 builds off the main download buttons', () => {
+    expect(classifyAsset('CTRL+Z-Setup-1.6.0-arm64.exe')).toBe('other');
+    expect(classifyAsset('CTRL+Z-Portable-1.6.0-arm64.exe')).toBe('other');
+    const release = {
+      assets: [{ name: 'CTRL+Z-Setup-1.6.0-arm64.exe' }, { name: 'CTRL+Z-Setup-1.6.0.exe' }],
+    } as unknown as Release;
+    expect(findAsset(release, 'installer')?.name).toBe('CTRL+Z-Setup-1.6.0.exe');
+  });
+
   it('is case insensitive', () => {
     expect(classifyAsset('ctrlz-portable-1.0.0.EXE')).toBe('portable');
   });

@@ -84,6 +84,8 @@ export function getLatestStable(releases: Release[]): Release | null {
 export function classifyAsset(name: string): DownloadKind {
   const lower = name.toLowerCase();
   if (/sha256|checksum/.test(lower)) return 'checksums';
+  // Native Windows-on-ARM builds (from 1.6) sit next to the x64 ones; the main buttons are x64.
+  if (/arm64|aarch64/.test(lower)) return 'other';
   if (/setup|installer/.test(lower)) return 'installer';
   if (/portable/.test(lower)) return 'portable';
   return 'other';
