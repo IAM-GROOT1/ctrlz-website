@@ -9,18 +9,24 @@ yourself.
 
 ## What the app sends over the network
 
-The app only makes a request when it is doing something you asked for.
+By default, CTRL+Z checks GitHub for its own updates when it starts. The other requests happen when
+you use the feature that needs them.
 
 | When                                            | Where                                                     | Why                                                |
 | ----------------------------------------------- | --------------------------------------------------------- | -------------------------------------------------- |
 | You scan or install a winget app                | Microsoft's winget sources and the vendor's download host | winget resolves and downloads the package          |
 | winget is missing or outdated                   | `aka.ms` and Microsoft's App Installer download           | bootstrap App Installer so winget can run          |
 | You add or install an app from a GitHub release | `api.github.com` and `github.com`                         | resolve the latest release asset, then download it |
-| You refresh the app catalogue                   | `raw.githubusercontent.com`                               | fetch the public WinUtil catalogue                 |
+| You open or refresh the app catalogue           | `raw.githubusercontent.com`                               | fetch the public WinUtil catalogue                 |
 | You add an app with a direct URL                | The host you entered                                      | download the installer                             |
 | An installer you run downloads its own updates  | The vendor's servers                                      | that is the installer, not CTRL+Z                  |
 
-CTRL+Z does not check for its own updates, so it does not contact this website or any update server.
+CTRL+Z asks GitHub's public API whether a newer version of itself exists, and downloads an update
+from GitHub if you choose to install it. Those requests carry no token and no identifier, and the app
+never contacts this website. To stop the automatic check, turn off _Check for updates automatically_
+under Settings → Updates. The Updates page also asks winget and GitHub about newer versions of your
+apps.
+
 Anonymous GitHub API requests are limited to 60 per hour per IP address; setting a `GITHUB_TOKEN`
 environment variable raises that limit if you use GitHub sources heavily.
 

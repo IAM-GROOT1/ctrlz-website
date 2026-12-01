@@ -1,6 +1,7 @@
 import releaseDataJson from '../data/releases.json';
 import {
   assetChecksum,
+  findArm64Asset,
   findAsset,
   formatBytes,
   formatDate,
@@ -62,6 +63,14 @@ export const downloads: DownloadLink[] = latest
           checksum: assetChecksum(asset),
         },
       ];
+    })
+  : [];
+
+/** Native ARM64 builds (from 1.6). Empty for a release that has none. */
+export const arm64Downloads = latest
+  ? (['installer', 'portable'] as const).flatMap((kind) => {
+      const asset = findArm64Asset(latest, kind);
+      return asset ? [{ kind, url: asset.downloadUrl, size: formatBytes(asset.size) }] : [];
     })
   : [];
 

@@ -95,6 +95,18 @@ export function findAsset(release: Release, kind: DownloadKind): ReleaseAsset | 
   return release.assets.find((asset) => classifyAsset(asset.name) === kind) ?? null;
 }
 
+/** The native Windows-on-ARM installer or portable build, when the release has one. */
+export function findArm64Asset(
+  release: Release,
+  kind: 'installer' | 'portable',
+): ReleaseAsset | null {
+  const pattern = kind === 'installer' ? /setup|installer/i : /portable/i;
+  return (
+    release.assets.find((asset) => /arm64|aarch64/i.test(asset.name) && pattern.test(asset.name)) ??
+    null
+  );
+}
+
 /**
  * The SHA-256 from an asset digest ("sha256:abc…"), upper-cased for display.
  * Returns null when GitHub did not report one.

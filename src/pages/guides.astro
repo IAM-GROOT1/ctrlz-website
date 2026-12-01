@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { guideTopics } from '../data/guides';
+
+const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base
+  title="Guides for reinstalling Windows"
+  description="Practical guides to reinstalling Windows, installing several apps at once, silent installs, moving to a new PC and backing up browser profiles."
+>
+  <section class="pt-12 pb-8 sm:pt-16">
+    <div class="wrap">
+      <p class="eyebrow">Guides</p>
+      <h1 class="display mt-5 max-w-3xl text-[clamp(2.8rem,1.4rem+4.6vw,4.75rem)]">
+        Before and after <em class="italic text-accent">the wipe.</em>
+      </h1>
+      <p class="lede mt-5 max-w-xl">
+        What to save before a clean install or a new PC, and how to get your apps and browsers back.
+      </p>
+    </div>
+  </section>
+
+  <div class="wrap pb-20">
+    {guideTopics.map((topic) => (
+      <section
+        class="grid gap-6 border-t border-line py-12 lg:grid-cols-12 lg:gap-10"
+        aria-labelledby={`topic-${topic.id}`}
+      >
+        <h2 id={`topic-${topic.id}`} class="eyebrow lg:col-span-3">
+          {topic.title}
+        </h2>
+        <ul class="grid gap-8 lg:col-span-8 lg:col-start-5">
+          {guides
+            .filter((guide) => guide.data.topic === topic.id)
+            .map((guide) => (
+              <li>
+                <h3 class="font-serif text-[1.625rem] leading-[1.15] tracking-[-0.015em]">
+                  <a
+                    class="link decoration-transparent hover:decoration-current"
+                    href={`/guides/${guide.id}`}
+                  >
+                    {guide.data.title}
+                  </a>
+                </h3>
+                <p class="mt-2 max-w-xl text-[0.9375rem] leading-relaxed text-muted">
+                  {guide.data.summary}
+                </p>
+              </li>
+            ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>

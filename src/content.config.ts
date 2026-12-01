@@ -18,4 +18,16 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { docs, pages };
+const guides = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/guides' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    summary: z.string(),
+    topic: z.enum(['reinstall', 'apps', 'browsers']),
+    updated: z.coerce.date(),
+    order: z.number().default(0),
+  }),
+});
+
+export const collections = { docs, pages, guides };
