@@ -2,8 +2,9 @@
 title: How to back up browser profiles before reinstalling Windows
 description: Back up Chrome, Edge, Brave, Helium, Firefox, Zen and other browser profiles before a clean Windows install, and what cannot be restored.
 summary: Tabs, history, bookmarks and extensions, including in browsers without sync. And why passwords need their own plan.
+topic: browsers
 updated: 2026-12-01
-order: 2
+order: 20
 ---
 
 **If your browser has sync, turn it on and check that your data shows up on another device. If it
@@ -30,6 +31,10 @@ CTRL+Z deliberately leaves out saved passwords and cookies, so expect to sign in
 Extension data can be private too, so keep the backup somewhere safe. You can encrypt it with a
 password using AES-256. CTRL+Z does not store that password, so keep it somewhere safe as well.
 
+> **Using Zen 1.18 or later?** CTRL+Z 1.6 does not back up the file that holds Spaces, pinned tabs
+> and folders. [Follow the Zen steps](/guides/back-up-zen-browser-spaces-and-profile) before you wipe
+> the PC.
+
 ## Which browsers it supports
 
 - **Chromium:** Chrome, Edge, Brave, Vivaldi, Opera and Opera GX, Helium, Chromium, Thorium, Yandex,
@@ -37,7 +42,8 @@ password using AES-256. CTRL+Z does not store that password, so keep it somewher
 - **Firefox family:** Firefox and Firefox ESR, Zen, LibreWolf, Waterfox, Floorp, Mullvad Browser and
   Tor Browser.
 
-For other browsers built on either one, you can choose the profile folder yourself.
+For other browsers built on either one, you can choose the profile folder yourself. There is also a
+[guide for Helium](/guides/back-up-helium-browser-profile).
 
 ## Back up before the wipe
 

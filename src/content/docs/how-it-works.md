@@ -50,6 +50,9 @@ preferences, sanitised search engines, and site permissions. Firefox archives in
 `places.sqlite`, session store files, extensions and their storage, search engines, permissions,
 bookmark backups and `chrome/` customisations.
 
+Zen 1.18 and later keeps Spaces, pinned tabs and folders in `zen-sessions.jsonlz4`. CTRL+Z 1.6 does
+not back up that file. [Use the Zen guide](/guides/back-up-zen-browser-spaces-and-profile) to save it.
+
 Saved passwords and cookies are never included. Chromium `Login Data`, cookie stores and the
 DPAPI-bound `os_crypt` key are stripped; Firefox `logins.json`, `key4.db` and `cookies.sqlite` are
 excluded. Caches, crash dumps, service-worker caches and thumbnails are skipped too, and the app

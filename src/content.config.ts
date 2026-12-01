@@ -24,6 +24,7 @@ const guides = defineCollection({
     title: z.string(),
     description: z.string(),
     summary: z.string(),
+    topic: z.enum(['reinstall', 'apps', 'browsers']),
     updated: z.coerce.date(),
     order: z.number().default(0),
   }),

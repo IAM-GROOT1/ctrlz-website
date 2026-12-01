@@ -1,7 +1,8 @@
 ---
 title: How to reinstall all your apps after a clean Windows install
-description: Save a list of your Windows apps before a clean install and reinstall them afterwards. Compares winget export, Ninite, UniGetUI and CTRL+Z.
+description: Save a list of your Windows apps before a clean install, then reinstall them in one go with winget export and import or CTRL+Z.
 summary: Save the list before you wipe, then reinstall it in one go. Includes when the built-in tools are enough.
+topic: reinstall
 updated: 2026-12-01
 order: 1
 ---
@@ -48,17 +49,11 @@ CTRL+Z is a free, open-source Windows app made for this job.
 
 Already have a list? CTRL+Z can import one from winget, Scoop or Chocolatey.
 
-## Which tool should you use?
+## Other tools
 
-| Tool                                                 | A good choice when                                                            | Worth knowing                                                                             |
-| ---------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| winget export/import                                 | Your apps are in winget and you are happy to use a terminal                   | It only covers packages from winget's sources                                             |
-| [Ninite](https://ninite.com)                         | You want a quick set of popular apps                                          | You pick from the apps on its website                                                     |
-| [UniGetUI](https://github.com/marticliment/UniGetUI) | You want to manage packages every day, from several package managers          | It can export and import package lists and back up your list of packages                  |
-| [CTRL+Z](/download)                                  | You are preparing for a clean install and want apps and browser profiles back | Its builds are not code-signed, so Windows may warn you or Smart App Control may block it |
-
-We make CTRL+Z, so weigh our comparison with that in mind. The other tools were checked against
-their official pages on 1 December 2026.
+If you would rather pick popular apps from a list or manage packages every day, see
+[how Ninite, winget, UniGetUI, Chocolatey and CTRL+Z compare](/guides/ninite-alternatives). We make
+CTRL+Z. Its builds are not code-signed, so Windows may warn you or Smart App Control may block it.
 
 ## What an app list does not save
 

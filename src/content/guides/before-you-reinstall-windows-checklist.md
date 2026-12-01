@@ -2,8 +2,9 @@
 title: Checklist before you reinstall Windows
 description: What to back up before you wipe your PC for a clean Windows install, including files, recovery keys, passwords, browser profiles, game saves and apps.
 summary: What to save before you wipe the PC, and what is easy to forget.
+topic: reinstall
 updated: 2026-12-01
-order: 3
+order: 0
 ---
 
 **Before a clean install, copy your files to another drive, check that you can open the copies, and

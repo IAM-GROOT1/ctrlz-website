@@ -90,14 +90,14 @@ export const browsers = {
   title: 'Browsers come back too.',
   body: 'Chromium and Firefox profiles, restored into the browser you actually use — including forks that have no sync. Pick individual profiles and restore them as new ones, so nothing on the target machine is overwritten.',
   points: [
-    'Tabs and sessions',
+    'Tabs and sessions (not Zen Spaces)',
     'History and bookmarks',
     'Extensions and their data',
     'Preferences, search engines, site permissions',
   ],
   exclusions: {
     title: 'Passwords and cookies are not included.',
-    body: 'Those stores are tied to the Windows account that created them and do not restore cleanly elsewhere. CTRL+Z leaves them out, so you will sign in again — and no credentials end up in a backup file.',
+    body: 'CTRL+Z leaves out the browser’s password and cookie files, so save your passwords separately and expect to sign in again. Extension data can still be private, so keep your backups safe.',
   },
   screenshot: {
     name: 'browser-restore',

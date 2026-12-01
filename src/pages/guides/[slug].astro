@@ -7,10 +7,18 @@ import { breadcrumbs, jsonLdString } from '../../lib/seo';
 
 export async function getStaticPaths() {
   const guides = await getCollection('guides');
-  return guides.map((guide) => ({ params: { slug: guide.id }, props: { guide } }));
+  return guides.map((guide) => ({
+    params: { slug: guide.id },
+    props: {
+      guide,
+      related: guides
+        .filter((other) => other.id !== guide.id && other.data.topic === guide.data.topic)
+        .sort((a, b) => a.data.order - b.data.order),
+    },
+  }));
 }
 
-const { guide } = Astro.props;
+const { guide, related } = Astro.props;
 const { Content } = await render(guide);
 const { title, description, updated } = guide.data;
 const path = `/guides/${guide.id}`;
@@ -60,5 +68,23 @@ const jsonLd = {
       </a>
       <p class="mt-4 text-sm text-muted">Free and open source, for Windows 10 and 11.</p>
     </div>
+
+    <nav class="mt-12" aria-labelledby="related">
+      <h2 id="related" class="eyebrow">
+        Related guides
+      </h2>
+      <ul class="mt-4 grid gap-2.5">
+        {related.map((other) => (
+          <li>
+            <a
+              class="text-sm text-muted transition-colors hover:text-ink"
+              href={`/guides/${other.id}`}
+            >
+              {other.data.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   </article>
 </Base>

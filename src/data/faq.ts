@@ -12,9 +12,19 @@ export const faq: FaqItem[] = [
       'CTRL+Z is a free, open-source app for Windows 10 and 11, named after the undo shortcut. Before you reinstall Windows it saves a list of your apps and can back up your browser profiles. Afterwards it reinstalls the apps and restores the profiles. It does not back up your documents or your apps’ own settings.',
   },
   {
-    question: 'How is it different from winget export, Ninite or UniGetUI?',
+    question: 'How is it different from winget, Ninite or UniGetUI?',
     answer:
-      'Those tools install or manage apps, and for a simple setup they may be all you need. CTRL+Z is built around one job, the clean install: it also handles apps from GitHub releases, direct links and local installers, resumes after a reboot, checks the PC before you wipe it, and backs up browser profiles. The guide to reinstalling your apps compares them.',
+      'Those tools install or manage apps, and for a simple setup they may be all you need. CTRL+Z is built around one job, the clean install: it also handles apps from GitHub releases, direct links and local installers, resumes after a reboot, checks the PC before you wipe it, and backs up browser profiles. There is a guide that compares them.',
+  },
+  {
+    question: 'Can it install all my apps automatically?',
+    answer:
+      'It can install a saved list one app at a time, silently where the installers allow it. You check the list and start the queue. Some apps may still need administrator permission or your attention. If one fails, unrelated apps keep installing, and the queue can resume after a reboot.',
+  },
+  {
+    question: 'Can it move my apps to a new PC?',
+    answer:
+      'It can export your app list and install those apps on the new PC. It does not copy the installed apps themselves, or their settings, licences or data. You can back up and restore supported browser profiles separately.',
   },
   {
     question: 'Does it run on Windows on ARM?',
@@ -29,12 +39,12 @@ export const faq: FaqItem[] = [
   {
     question: 'Does it back up my saved passwords?',
     answer:
-      'No, and it is not an oversight. Chromium and Firefox password stores, cookies and other credential files are deliberately excluded, because they are tied to the Windows account that created them and do not restore safely under another one. You will sign in to sites again.',
+      'No, and it is not an oversight. Chromium and Firefox password stores, cookies and other credential files are deliberately left out of backups. Chromium browsers on Windows also protect saved passwords with keys tied to your Windows account, so copying the files may not be enough. Save your passwords separately, and expect to sign in to sites again.',
   },
   {
     question: 'Which browsers are supported?',
     answer:
-      'Chromium: Chrome, Edge, Brave, Vivaldi, Opera and Opera GX, Helium, Chromium, Thorium, Yandex, Comet, Arc and Whale. Firefox family: Firefox and ESR, Zen, LibreWolf, Waterfox, Floorp, Mullvad Browser and Tor Browser. Custom profile folders work for any fork.',
+      'Chromium: Chrome, Edge, Brave, Vivaldi, Opera and Opera GX, Helium, Chromium, Thorium, Yandex, Comet, Arc and Whale. Firefox family: Firefox and ESR, Zen, LibreWolf, Waterfox, Floorp, Mullvad Browser and Tor Browser. You can also choose the profile folder for other forks. Zen 1.18 and later keeps Spaces, pinned tabs and folders in a file that CTRL+Z 1.6 does not back up, so follow the Zen guide before you wipe the PC.',
   },
   {
     question: 'Does it need administrator rights?',
