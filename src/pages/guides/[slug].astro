@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { site } from '../../data/site';
+import { formatDate } from '../../lib/release-parse';
+import { breadcrumbs, jsonLdString } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  return guides.map((guide) => ({ params: { slug: guide.id }, props: { guide } }));
+}
+
+const { guide } = Astro.props;
+const { Content } = await render(guide);
+const { title, description, updated } = guide.data;
+const path = `/guides/${guide.id}`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: title,
+      description,
+      dateModified: updated.toISOString().slice(0, 10),
+      mainEntityOfPage: new URL(path, site.url).href,
+      image: new URL('/og.png', site.url).href,
+      author: { '@type': 'Person', name: site.author, url: `https://github.com/${site.author}` },
+    },
+    breadcrumbs(site.url, [
+      { name: 'Home', path: '/' },
+      { name: 'Guides', path: '/guides' },
+      { name: title, path },
+    ]),
+  ],
+};
+---
+
+<Base title={title} description={description}>
+  <script type="application/ld+json" slot="head" set:html={jsonLdString(jsonLd)} />
+  <article class="wrap max-w-3xl py-14 sm:py-20">
+    <nav class="eyebrow" aria-label="Breadcrumb">
+      <a class="transition-colors hover:text-ink" href="/guides">
+        Guides
+      </a>
+    </nav>
+    <h1 class="title mt-5">{title}</h1>
+    <p class="mono mt-5 text-xs text-muted">
+      Updated{' '}
+      <time datetime={updated.toISOString().slice(0, 10)}>{formatDate(updated.toISOString())}</time>
+    </p>
+
+    <div class="prose mt-10">
+      <Content />
+    </div>
+
+    <div class="mt-14 border-t border-line pt-8">
+      <a class="btn btn-accent" href="/download">
+        Download CTRL+Z
+      </a>
+      <p class="mt-4 text-sm text-muted">Free and open source, for Windows 10 and 11.</p>
+    </div>
+  </article>
+</Base>

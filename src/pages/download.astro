@@ -1,12 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
-import { checksumsAsset, downloads, fetchedLabel, isLastKnown, version } from '../lib/releases';
+import {
+  arm64Downloads,
+  checksumsAsset,
+  downloads,
+  fetchedLabel,
+  isLastKnown,
+  version,
+} from '../lib/releases';
 import { site } from '../data/site';
 
-const title = 'Download';
+const title = 'Download for Windows 10 and 11';
 const description = version
-  ? `Download CTRL+Z ${version.version} for Windows 10 and 11 (x64). Installer and portable builds with SHA-256 checksums.`
-  : 'Download CTRL+Z for Windows 10 and 11 (x64). Installer and portable builds with SHA-256 checksums.';
+  ? `Download CTRL+Z ${version.version} for Windows 10 and 11, x64 or ARM64. Free installer and portable builds with SHA-256 checksums.`
+  : 'Download CTRL+Z for Windows 10 and 11, x64 or ARM64. Free installer and portable builds with SHA-256 checksums.';
 
 const installerName = version?.installer?.fileName ?? 'CTRL+Z-Setup.exe';
 const verifyCommand = `Get-FileHash .\\${installerName} -Algorithm SHA256`;
@@ -22,8 +29,8 @@ const verifyCommand = `Get-FileHash .\\${installerName} -Algorithm SHA256`;
             Get <em class="italic text-accent">CTRL+Z.</em>
           </h1>
           <p class="lede mt-5 max-w-lg">
-            One download for Windows 10 and 11, x64. Install it, or run the portable exe from a USB
-            stick.
+            For Windows 10 and 11. Install it, or run the portable exe from a USB stick. The main
+            buttons are x64; native ARM64 builds are listed below them.
           </p>
 
           {version ? (
@@ -123,6 +130,21 @@ const verifyCommand = `Get-FileHash .\\${installerName} -Algorithm SHA256`;
             </div>
           )}
 
+          {arm64Downloads.length > 0 && (
+            <p class="mt-4 text-sm text-muted">
+              Windows on ARM:{' '}
+              {arm64Downloads.map((download, index) => (
+                <>
+                  {index > 0 && ' · '}
+                  <a class="link" href={download.url} download>
+                    ARM64 {download.kind}
+                  </a>{' '}
+                  ({download.size})
+                </>
+              ))}
+            </p>
+          )}
+
           <p class="mt-4 text-xs text-muted" data-newer-note hidden>
             A newer release is available. This page was built before it was published —{' '}
             <a class="link" data-newer-link href={site.releases}>
@@ -156,7 +178,7 @@ const verifyCommand = `Get-FileHash .\\${installerName} -Algorithm SHA256`;
               </li>
               <li class="flex gap-2.5">
                 <span class="mt-2 h-px w-3 shrink-0 bg-accent" aria-hidden="true"></span>
-                x64 processor
+                x64 or ARM64 processor
               </li>
               <li class="flex gap-2.5">
                 <span class="mt-2 h-px w-3 shrink-0 bg-accent" aria-hidden="true"></span>

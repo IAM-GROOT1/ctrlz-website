@@ -7,6 +7,21 @@ export interface FaqItem {
 
 export const faq: FaqItem[] = [
   {
+    question: 'What is CTRL+Z?',
+    answer:
+      'CTRL+Z is a free, open-source app for Windows 10 and 11, named after the undo shortcut. Before you reinstall Windows it saves a list of your apps and can back up your browser profiles. Afterwards it reinstalls the apps and restores the profiles. It does not back up your documents or your apps’ own settings.',
+  },
+  {
+    question: 'How is it different from winget export, Ninite or UniGetUI?',
+    answer:
+      'Those tools install or manage apps, and for a simple setup they may be all you need. CTRL+Z is built around one job, the clean install: it also handles apps from GitHub releases, direct links and local installers, resumes after a reboot, checks the PC before you wipe it, and backs up browser profiles. The guide to reinstalling your apps compares them.',
+  },
+  {
+    question: 'Does it run on Windows on ARM?',
+    answer:
+      'Yes. Since version 1.6, every release includes native ARM64 builds as well as x64. They are listed on the download page.',
+  },
+  {
     question: 'Is CTRL+Z really free?',
     answer:
       'Yes. The app is licensed under AGPL-3.0-only (releases up to v1.1.3 were MIT), there is no paid tier today, no account is required, and nothing is metered. The website you are reading has its own licence, but the app is free to use, change and share.',
@@ -39,6 +54,6 @@ export const faq: FaqItem[] = [
   {
     question: 'Does the app send anything home?',
     answer:
-      'There is no telemetry and no analytics. It contacts winget, GitHub and the vendors whose installers you asked for, and only when you ask it to install or refresh something. The privacy page lists every request.',
+      'There is no telemetry and no analytics. By default it checks GitHub for its own updates when it starts, which you can turn off in Settings. Otherwise it contacts winget, GitHub, the public app catalogue and the hosts of the apps you install as you use those features. The privacy page has the details.',
   },
 ];
