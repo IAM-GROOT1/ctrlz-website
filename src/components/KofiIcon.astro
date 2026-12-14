@@ -1,0 +1,22 @@
+---
+/** A plain cup outline in the site's line style (not Ko-fi's logo). */
+interface Props {
+  class?: string;
+}
+const { class: className = 'size-4' } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 20 20"
+  class:list={['shrink-0', className]}
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.4"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  <path d="M3.5 8h10v4.5a4 4 0 0 1-4 4h-2a4 4 0 0 1-4-4V8Z"></path>
+  <path d="M13.5 9.5h1.25a2.25 2.25 0 0 1 0 4.5H13.3"></path>
+  <path d="M7 2.75v2.5M10 2.75v2.5"></path>
+</svg>

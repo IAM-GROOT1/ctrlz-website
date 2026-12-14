@@ -15,6 +15,8 @@ export const site = {
   releases: 'https://github.com/IAM-GROOT1/ctrlz/releases',
   releasesApi: 'https://api.github.com/repos/IAM-GROOT1/ctrlz/releases/latest',
   issues: 'https://github.com/IAM-GROOT1/ctrlz/issues',
+  // The one place the Ko-fi page is set. tests/site.test.ts fails while this is the placeholder.
+  kofi: 'https://ko-fi.com/REPLACE_ME',
   license: 'https://github.com/IAM-GROOT1/ctrlz/blob/main/LICENSE',
   appLicenseName: 'AGPL-3.0-only',
   author: 'IAM-GROOT1',
@@ -44,6 +46,8 @@ export const footerNav = [
       { href: site.repo, label: 'Source code', external: true },
       { href: site.releases, label: 'All releases', external: true },
       { href: site.issues, label: 'Issues', external: true },
+      { href: '/support', label: 'Support the project' },
+      { href: site.kofi, label: 'Ko-fi', external: true },
       { href: '/privacy', label: 'Privacy' },
     ],
   },

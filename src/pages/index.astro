@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import DownloadCta from '../components/DownloadCta.astro';
 import Screenshot from '../components/Screenshot.astro';
 import Faq from '../components/Faq.astro';
+import KofiIcon from '../components/KofiIcon.astro';
 import {
   apps,
   browsers,
@@ -367,6 +368,16 @@ const jsonLd = {
               stroke-linejoin="round"
             ></path>
           </svg>
+        </a>
+        <a
+          href={site.kofi}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-md border px-4 py-2.5 text-sm font-medium transition-colors hover:bg-white/5"
+          style="border-color: var(--c-band-line)"
+        >
+          <KofiIcon />
+          Support on Ko-fi<span class="sr-only"> (opens in a new tab)</span>
         </a>
         <p class="mono text-xs" style="color: var(--c-band-muted)">
           {openSource.repo} · AGPL-3.0-only

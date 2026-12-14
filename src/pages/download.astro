@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import DownloadThanks from '../components/DownloadThanks.astro';
 import {
   arm64Downloads,
   checksumsAsset,
@@ -23,7 +24,7 @@ const verifyCommand = `Get-FileHash .\\${installerName} -Algorithm SHA256`;
   <div data-release data-build-tag={version?.tag ?? ''}>
     <section class="pt-12 pb-16 sm:pt-16 lg:pb-24">
       <div class="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
-        <div class="lg:col-span-7">
+        <div class="lg:col-span-7" data-thanks-scope>
           <p class="eyebrow">Download</p>
           <h1 class="display mt-5 text-[clamp(2.8rem,1.4rem+4.6vw,4.75rem)]">
             Get <em class="italic text-accent">CTRL+Z.</em>
@@ -112,6 +113,7 @@ const verifyCommand = `Get-FileHash .\\${installerName} -Algorithm SHA256`;
                     href={download.url}
                     class="btn btn-accent shrink-0 self-start"
                     data-asset-url={download.kind}
+                    data-download-link
                     download
                   >
                     Download
@@ -136,7 +138,7 @@ const verifyCommand = `Get-FileHash .\\${installerName} -Algorithm SHA256`;
               {arm64Downloads.map((download, index) => (
                 <>
                   {index > 0 && ' · '}
-                  <a class="link" href={download.url} download>
+                  <a class="link" href={download.url} download data-download-link>
                     ARM64 {download.kind}
                   </a>{' '}
                   ({download.size})
@@ -144,6 +146,8 @@ const verifyCommand = `Get-FileHash .\\${installerName} -Algorithm SHA256`;
               ))}
             </p>
           )}
+
+          <DownloadThanks class="mt-5" />
 
           <p class="mt-4 text-xs text-muted" data-newer-note hidden>
             A newer release is available. This page was built before it was published —{' '}
