@@ -158,6 +158,14 @@ const ogImage = new URL(image, site.url).href;
         }
       }
 
+      // After a download link is clicked, show the thank-you note next to it. No tracking.
+      document.addEventListener('click', (event) => {
+        const link = (event.target as HTMLElement | null)?.closest('[data-download-link]');
+        if (!link) return;
+        const scope = link.closest('[data-thanks-scope]');
+        scope?.querySelector<HTMLElement>('[data-download-thanks]')?.removeAttribute('hidden');
+      });
+
       document.addEventListener('click', async (event) => {
         const target = event.target as HTMLElement | null;
         const button = target?.closest<HTMLButtonElement>('[data-copy]');

@@ -36,6 +36,7 @@ export const GET: APIRoute = async () => {
     link('Changelog', '/changelog', 'release notes'),
     link("What's coming", '/roadmap', 'what has shipped and what is planned'),
     link('Privacy', '/privacy', 'network requests and what is stored on the PC'),
+    link('Support', '/support', 'support the project on Ko-fi, or help for free'),
     '',
     '## Questions and answers',
     '',

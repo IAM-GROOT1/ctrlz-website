@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+import KofiIcon from '../components/KofiIcon.astro';
+import { site } from '../data/site';
+
+const uses = [
+  {
+    title: 'Time to build and fix',
+    body: 'Bug fixes, the features on the roadmap, and answers to the issues people open.',
+  },
+  {
+    title: 'Testing',
+    body: 'Real installs and restores on Windows 10 and 11, on x64 and ARM64, before a release ships.',
+  },
+  {
+    title: 'Running the project',
+    body: 'Costs like this website, and in future, code signing so fewer people see a SmartScreen warning.',
+  },
+];
+
+const freeWays = [
+  { label: 'Star the repository on GitHub', href: site.repo },
+  { label: 'Report a bug or suggest an improvement', href: site.issues },
+  { label: 'Share a guide with someone about to reinstall Windows', href: '/guides' },
+  { label: 'Contribute code or translations', href: '/docs#contributing' },
+];
+---
+
+<Base
+  title="Support CTRL+Z"
+  description="CTRL+Z is free and open source. Support it on Ko-fi if it saved you time, or help for free by reporting bugs, starring it on GitHub or sharing it."
+>
+  <section class="pt-12 pb-14 sm:pt-16 lg:pb-20">
+    <div class="wrap">
+      <p class="eyebrow">Support</p>
+      <h1 class="display mt-5 max-w-3xl text-[clamp(2.8rem,1.4rem+4.6vw,4.75rem)]">
+        Free to use. <em class="italic text-accent">Kept going by you.</em>
+      </h1>
+      <p class="lede mt-5 max-w-xl">
+        CTRL+Z has no ads, no account and no tracking, and everything free today stays free. If it
+        saved you an afternoon of reinstalling, you can support it on Ko-fi.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <a class="btn btn-accent" href={site.kofi} target="_blank" rel="noopener noreferrer">
+          <KofiIcon />
+          Support on Ko-fi<span class="sr-only"> (opens in a new tab)</span>
+        </a>
+        <span class="text-xs text-muted">Any amount helps. Nothing is unlocked by it.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section rule">
+    <div class="wrap grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <p class="eyebrow">Where it goes</p>
+        <h2 class="title mt-5">What your support pays for.</h2>
+      </div>
+      <ul class="grid border-t border-l border-line sm:grid-cols-3 lg:col-span-8">
+        {uses.map((use) => (
+          <li class="border-r border-b border-line p-6">
+            <h3 class="text-[0.9375rem] font-semibold">{use.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{use.body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section rule">
+    <div class="wrap grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <p class="eyebrow">No money needed</p>
+        <h2 class="title mt-5">Other ways to help.</h2>
+      </div>
+      <ul class="grid gap-0 border-t border-line lg:col-span-8">
+        {freeWays.map((way) => (
+          <li class="border-b border-line">
+            <a
+              class="group flex items-center justify-between gap-6 py-4 text-[0.9375rem] transition-colors hover:text-accent-ink"
+              href={way.href}
+            >
+              {way.label}
+              <svg
+                viewBox="0 0 16 16"
+                class="size-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.4"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+              </svg>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap border-t border-line py-12">
+    <p class="max-w-2xl text-xs leading-relaxed text-muted">
+      Support is a thank-you, not a purchase. Ko-fi handles the payment, and this website never sees
+      your payment details. Ko-fi's own privacy policy applies on its site. See the
+      <a class="link" href="/privacy">
+        privacy page
+      </a>{' '}
+      for what this website does.
+    </p>
+  </section>
+</Base>

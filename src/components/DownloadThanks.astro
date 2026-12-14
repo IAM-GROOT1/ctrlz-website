@@ -1,0 +1,25 @@
+---
+import { site } from '../data/site';
+
+/** Hidden until a download link in the same [data-thanks-scope] is clicked (see Base.astro). */
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<p
+  class:list={[
+    'max-w-sm border-l-2 border-accent pl-3 text-xs leading-relaxed text-muted',
+    className,
+  ]}
+  data-download-thanks
+  role="status"
+  hidden
+>
+  Your download should start now. If CTRL+Z saves you a reinstall, you can{' '}
+  <a class="link text-ink" href={site.kofi} target="_blank" rel="noopener noreferrer">
+    buy the project a coffee on Ko-fi<span class="sr-only"> (opens in a new tab)</span>
+  </a>{' '}
+  — it stays free either way.
+</p>

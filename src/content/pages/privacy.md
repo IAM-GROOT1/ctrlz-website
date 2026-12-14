@@ -47,6 +47,8 @@ Settings and delete anything you like.
 - Visits are counted with Cloudflare Web Analytics, which is cookieless: it records page views,
   referrers, browser and country, does not fingerprint you, and does not follow you to other sites.
 - Fonts are served from this domain, not a font CDN.
+- Ko-fi links are plain links. This site loads nothing from Ko-fi, and if you follow one, Ko-fi's own
+  privacy policy applies there.
 - The download page asks `api.github.com` for the latest release so it can show a newer version.
   That request comes from your browser, is the same anonymous request anyone can make, and is
   skipped if it fails.
