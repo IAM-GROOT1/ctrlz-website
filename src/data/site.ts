@@ -16,7 +16,7 @@ export const site = {
   releasesApi: 'https://api.github.com/repos/IAM-GROOT1/ctrlz/releases/latest',
   issues: 'https://github.com/IAM-GROOT1/ctrlz/issues',
   // The one place the Ko-fi page is set. tests/site.test.ts fails while this is the placeholder.
-  kofi: 'https://ko-fi.com/REPLACE_ME',
+  kofi: 'https://ko-fi.com/iamgroot1',
   license: 'https://github.com/IAM-GROOT1/ctrlz/blob/main/LICENSE',
   appLicenseName: 'AGPL-3.0-only',
   author: 'IAM-GROOT1',
